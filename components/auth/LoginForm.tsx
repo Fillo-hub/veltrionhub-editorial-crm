@@ -43,8 +43,8 @@ const LoginForm = () => {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      email: user.email || "marco.rossi@veltrionhub.it",
-      password: "password123",
+      email: user.email || "admin@veltrionhub.it",
+      password: "",
     },
   });
 

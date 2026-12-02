@@ -54,9 +54,9 @@ const NewPostPage = () => {
       body: "",
       author: user.name,
       date: new Date().toISOString().split("T")[0],
-      category: categories[0]?.name || "Intelligenza Artificiale",
+      category: categories[0]?.name || "Generale",
       status: "published",
-      tagsInput: "Innovazione, Tech",
+      tagsInput: "",
       featured: false,
     },
   });
@@ -242,11 +242,15 @@ const NewPostPage = () => {
                           {...field}
                           className="w-full h-10 rounded-lg border border-input bg-background px-3 text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
                         >
-                          {categories.map((c) => (
-                            <option key={c.id} value={c.name}>
-                              {c.name}
-                            </option>
-                          ))}
+                          {categories.length === 0 ? (
+                            <option value="Generale">Generale</option>
+                          ) : (
+                            categories.map((c) => (
+                              <option key={c.id} value={c.name}>
+                                {c.name}
+                              </option>
+                            ))
+                          )}
                         </select>
                       </FormControl>
                       <FormMessage />

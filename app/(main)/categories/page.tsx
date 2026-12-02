@@ -244,7 +244,19 @@ const CategoriesPage = () => {
 
         {/* Right: Categories Grid */}
         <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {categories.map((cat) => {
+          {categories.length === 0 ? (
+            <Card className="sm:col-span-2 border border-dashed border-border/80 bg-secondary/20">
+              <CardContent className="py-14 text-center space-y-1.5">
+                <p className="text-sm font-semibold text-foreground">
+                  Nessuna categoria presente
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Usa il modulo a sinistra per creare la tua prima categoria editoriale.
+                </p>
+              </CardContent>
+            </Card>
+          ) : (
+            categories.map((cat) => {
             const catPosts = posts.filter((p) => p.category === cat.name);
             const totalViews = catPosts.reduce(
               (sum, p) => sum + (p.views || 0),
@@ -332,7 +344,8 @@ const CategoriesPage = () => {
                 </div>
               </Card>
             );
-          })}
+          })
+          )}
         </div>
       </div>
     </div>

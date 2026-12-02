@@ -54,11 +54,22 @@ interface DashboardContextType {
 }
 
 const STORAGE_KEYS = {
-  POSTS: "veltrion_dashboard_posts_v1",
-  CATEGORIES: "veltrion_dashboard_categories_v1",
-  TASKS: "veltrion_dashboard_tasks_v1",
-  USER: "veltrion_dashboard_user_v1",
+  POSTS: "veltrion_dashboard_posts_v2",
+  CATEGORIES: "veltrion_dashboard_categories_v2",
+  TASKS: "veltrion_dashboard_tasks_v2",
+  USER: "veltrion_dashboard_user_v2",
 };
+
+const LEGACY_STORAGE_KEYS = [
+  "nova_dashboard_posts_v1",
+  "nova_dashboard_categories_v1",
+  "nova_dashboard_tasks_v1",
+  "nova_dashboard_user_v1",
+  "veltrion_dashboard_posts_v1",
+  "veltrion_dashboard_categories_v1",
+  "veltrion_dashboard_tasks_v1",
+  "veltrion_dashboard_user_v1",
+];
 
 const statusLabels: Record<PostStatus, string> = {
   published: "Pubblicato",
@@ -148,6 +159,9 @@ export const DashboardProvider = ({
   // Hydrate from localStorage on client mount
   useEffect(() => {
     try {
+      // Remove legacy demo keys if present so the DB starts clean
+      LEGACY_STORAGE_KEYS.forEach((key) => localStorage.removeItem(key));
+
       const savedPosts = localStorage.getItem(STORAGE_KEYS.POSTS);
       if (savedPosts) setPosts(JSON.parse(savedPosts));
 

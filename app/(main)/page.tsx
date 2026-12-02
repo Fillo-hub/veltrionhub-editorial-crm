@@ -125,7 +125,7 @@ export default function Home() {
           title="Visualizzazioni Totali"
           count={totalViews}
           icon={<Eye className="h-5 w-5" />}
-          trend="+18.4% questo mese"
+          trend={totalViews > 0 ? "+18.4% questo mese" : "Nessun traffico"}
           trendUp={true}
           subtitle={`Media ${Math.round(totalViews / (posts.length || 1)).toLocaleString("it-IT")} / post`}
           accentClass="bg-sky-500/10 text-sky-600 dark:text-sky-400"
@@ -196,7 +196,12 @@ export default function Home() {
 
               {/* Task Items */}
               <div className="space-y-2 max-h-[245px] overflow-y-auto pr-1">
-                {tasks.slice(0, 6).map((task) => {
+                {tasks.length === 0 ? (
+                  <p className="text-xs text-muted-foreground text-center py-8">
+                    Nessun task presente. Aggiungi un promemoria qui sopra!
+                  </p>
+                ) : (
+                  tasks.slice(0, 6).map((task) => {
                   const isDone = task.status === "done";
                   return (
                     <div
@@ -255,7 +260,8 @@ export default function Home() {
                       </div>
                     </div>
                   );
-                })}
+                })
+                )}
               </div>
             </CardContent>
           </div>

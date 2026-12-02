@@ -11,8 +11,13 @@ export const metadata: Metadata = {
   title: "VeltrionHub — Studio Editoriale, Task & Analytics Hub",
   description:
     "Piattaforma gestionale moderna per contenuti editoriali, pianificazione attività, categorie e analytics in tempo reale.",
+  openGraph: {
+    title: "VeltrionHub — Studio Editoriale, Task & Analytics Hub",
+    description:
+      "Piattaforma gestionale moderna per contenuti editoriali, pianificazione attività, categorie e analytics in tempo reale.",
+    type: "website",
+  },
 };
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -36,29 +41,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-export const metadata: Metadata = {
-  title: "VeltrionHub – Studio Editoriale, Task & Analytics Hub",
-  description:
-    "Piattaforma gestionale moderna per contenuti editoriali, pianificazione attività, categorie e analytics in tempo reale.",
-  openGraph: {
-    title: "VeltrionHub – Studio Editoriale, Task & Analytics Hub",
-    description:
-      "Piattaforma gestionale moderna per contenuti editoriali, pianificazione attività, categorie e analytics in tempo reale.",
-    type: "website",
-  },
-};
-export const metadata: Metadata = {
-  description:
-    "Krelvia: assistente AI e workspace operativo locale con PostgreSQL, calcolatori, utility dev e gestione chat.",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
-  ),
-  openGraph: {
-    description:
-      "Krelvia: assistente AI e workspace operativo locale con PostgreSQL, calcolatori, utility dev e gestione chat.",
-    title: "Krelvia — Workspace AI & Utility",
-    type: "website",
-  },
-  title: "Krelvia — Workspace AI & Utility",
-};

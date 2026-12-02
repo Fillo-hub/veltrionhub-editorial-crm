@@ -501,11 +501,17 @@ const PostEditPage = ({ params }: PostEditPageProps) => {
                           {...field}
                           className="w-full h-10 rounded-lg border border-input bg-background px-3 text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
                         >
-                          {categories.map((c) => (
-                            <option key={c.id} value={c.name}>
-                              {c.name}
+                          {categories.length === 0 ? (
+                            <option value={field.value || "Generale"}>
+                              {field.value || "Generale"}
                             </option>
-                          ))}
+                          ) : (
+                            categories.map((c) => (
+                              <option key={c.id} value={c.name}>
+                                {c.name}
+                              </option>
+                            ))
+                          )}
                         </select>
                       </FormControl>
                       <FormMessage />

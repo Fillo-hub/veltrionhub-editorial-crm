@@ -70,8 +70,8 @@ const SettingsPage = () => {
   const handleReset = () => {
     resetWorkspace();
     toast({
-      title: "Workspace ripristinato ai dati iniziali",
-      description: "Tutti i dati demo predefiniti sono stati ricaricati.",
+      title: "Database svuotato",
+      description: "Tutti gli articoli, i task e le categorie sono stati rimossi.",
     });
   };
 
@@ -291,10 +291,10 @@ const SettingsPage = () => {
             <div className="flex items-center justify-between gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-3.5">
               <div>
                 <p className="text-xs font-bold text-destructive">
-                  Ripristina Dati Demo Iniziali
+                  Svuota Database Locale
                 </p>
                 <p className="text-[11px] text-muted-foreground">
-                  Reimposta articoli, task e categorie ai valori predefiniti
+                  Elimina tutti gli articoli, i task e le categorie salvati nel browser
                 </p>
               </div>
               <Button
@@ -304,7 +304,7 @@ const SettingsPage = () => {
                 className="gap-1.5 shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                <span>Reset Demo</span>
+                <span>Svuota DB</span>
               </Button>
             </div>
           </CardContent>
